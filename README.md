@@ -1,3 +1,5 @@
+**Türkçe** · [English](README.en.md)
+
 # Pera
 
 Pera, Windows için sürükle ve çark tabanlı bir dosya dönüştürme ve düzenleme uygulamasıdır. Şu an geliştirme aşamasında.
@@ -9,6 +11,8 @@ Pera, Orkun Işıtmak'ın açık kaynak [Nashi](https://github.com/orkunisitmak/
 27 araç ve 46 girdi biçimi: görsel, video, ses, PDF, Office belgeleri, arşiv ve altyazı dönüştürme; kırpma, işaretleme, sansürleme, QR okuma, PDF düzenleme ve web'den medya indirme. Dönüştürme ve düzenleme bilgisayarında çalışır; orijinal dosyaların değişmez, Pera yeni bir kopya kaydeder.
 
 Medya ve ofis araçları (FFmpeg, yt-dlp, Deno, LibreOffice) ilk açılışta **Kurulumu tamamla → Eksik araçları indir** ile kendi resmi kaynaklarından indirilir ve doğrulanır. Ayrıntılar: [araçlar, sürümler ve lisanslar](docs/dependencies.md).
+
+Arayüz Türkçe ve İngilizce kullanılabilir. Pera İngilizce açılır; Türkçeye **Ayarlar → Genel → Dil** bölümünden geçebilirsin.
 
 ## İndirme ve kurulum
 
