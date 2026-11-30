@@ -6,7 +6,7 @@ using Pera.Core;
 namespace Pera.Windows;
 public sealed partial class SettingsWindow
 {
-    internal static readonly IReadOnlyDictionary<string,string> AccentNames=new Dictionary<string,string>{["sage"]="Sage",["gold"]="Gold",["amber"]="Amber",["coral"]="Coral",["red"]="Red",["pink"]="Pink",["purple"]="Purple",["blue"]="Blue",["teal"]="Teal",["graphite"]="Graphite"};
+    internal static readonly IReadOnlyDictionary<string,string> AccentNames=new Dictionary<string,string>{["sage"]="Emerald",["gold"]="Gold",["amber"]="Amber",["coral"]="Coral",["red"]="Red",["pink"]="Pink",["purple"]="Purple",["blue"]="Blue",["teal"]="Teal",["graphite"]="Graphite"};
     // Settings → Customize wheel: everything about how the wheel looks, in one place.
     private void WheelCustomization()
     {

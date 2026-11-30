@@ -12,24 +12,24 @@ internal static class WheelPresentation
     // Selection colours: (light theme fill, dark theme fill, outline). "sage" keeps the original theme colours.
     internal static readonly IReadOnlyDictionary<string,(string Light,string Dark,string Stroke)> Accents=new Dictionary<string,(string,string,string)>
     {
-        ["sage"]=("#E0EBD2","#243928","#E3B859"),["gold"]=("#F6DFA6","#4F3D14","#C9962E"),["amber"]=("#FAD6AE","#57361A","#E08A2E"),
+        ["sage"]=("#D8EFE0","#193628","#0F8A5F"),["gold"]=("#F6DFA6","#4F3D14","#C9962E"),["amber"]=("#FAD6AE","#57361A","#E08A2E"),
         ["coral"]=("#F8D9CC","#5A2A18","#D85A30"),["red"]=("#F6CFCF","#5C1E1E","#E24B4A"),["pink"]=("#F8D6E3","#5A2236","#D4537E"),
         ["purple"]=("#E0DDFA","#322C63","#7F77DD"),["blue"]=("#CFE3F7","#1E3A5A","#378ADD"),["teal"]=("#C9EDE2","#10403A","#1D9E75"),["graphite"]=("#DADBD6","#3A3D3A","#6B6E69")
     };
-    // Slice colours of the "Pera colors" finish, taken from the logo.
-    private static readonly string[] PeraSlices=["#E8B04F","#D99A3E","#EDC06D","#D3913A","#E8B04F","#F0CB86"];
+    // Slice colours of the "Pera colors" finish: lighter steps of the emerald logo, so the dark labels stay readable.
+    private static readonly string[] PeraSlices=["#5CC597","#4DB98A","#6FCDA3","#45B183","#5CC597","#86D9B4"];
     private static SolidColorBrush Solid(string hex,double opacity=1){var brush=new SolidColorBrush((Color)ColorConverter.ConvertFromString(hex)){Opacity=opacity};brush.Freeze();return brush;}
     private static bool Pera=>Preferences.WheelFinish=="pera";
     private static double SliceOpacity=>Preferences.WheelFinish=="glass"?Preferences.WheelOpacity:1;
-    internal static Brush Backdrop{get{if(Pera)return Solid("#FFFEF7");var brush=Theme.Brush("Surface").Clone();brush.Opacity=Preferences.WheelFinish=="glass"?Preferences.WheelOpacity*.6:1;return brush;}}
+    internal static Brush Backdrop{get{if(Pera)return Solid("#F0F8F3");var brush=Theme.Brush("Surface").Clone();brush.Opacity=Preferences.WheelFinish=="glass"?Preferences.WheelOpacity*.6:1;return brush;}}
     /// The Pera finish keeps light slices in both themes, so its text stays dark.
-    internal static Brush Ink=>Pera?Solid("#243B2B"):Theme.Brush("Ink");
+    internal static Brush Ink=>Pera?Solid("#0E3326"):Theme.Brush("Ink");
     internal static Brush SliceFill(int index,bool selected)
     {
         if(selected){var accent=Accents.GetValueOrDefault(Preferences.WheelAccent,Accents["sage"]);return Preferences.WheelAccent=="sage"&&!Pera?WithOpacity(Theme.Brush("Sage"),Math.Min(1,SliceOpacity+.2)):Solid(Theme.Dark&&!Pera?accent.Dark:accent.Light,Math.Min(1,SliceOpacity+.2));}
         return Pera?Solid(PeraSlices[index%PeraSlices.Length]):WithOpacity(Theme.Brush("Inset"),SliceOpacity);
     }
-    internal static Brush SliceStroke(bool selected)=>selected?(Preferences.WheelAccent=="sage"?Theme.Brush("Gold"):Solid(Accents.GetValueOrDefault(Preferences.WheelAccent,Accents["sage"]).Stroke)):Pera?Solid("#FFFEF7"):WithOpacity(Theme.Brush("Line"),Math.Min(1,SliceOpacity+.15));
+    internal static Brush SliceStroke(bool selected)=>selected?(Preferences.WheelAccent=="sage"?Theme.Brush("Gold"):Solid(Accents.GetValueOrDefault(Preferences.WheelAccent,Accents["sage"]).Stroke)):Pera?Solid("#F0F8F3"):WithOpacity(Theme.Brush("Line"),Math.Min(1,SliceOpacity+.15));
     private static Brush WithOpacity(Brush brush,double opacity){if(opacity>=1)return brush;var copy=brush.Clone();copy.Opacity=opacity;copy.Freeze();return copy;}
     /// Half the angle of one slice, in radians, after the gap chosen in Settings.
     internal static double HalfAngle(int count)=>(180d/count-Math.Clamp(Preferences.WheelGap,0,6))*Math.PI/180;

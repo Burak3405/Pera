@@ -82,7 +82,7 @@ public sealed class WheelWindow:Window
             path.MouseLeftButtonUp+=(_,_)=>{Close();select(choice);};path.MouseEnter+=(_,_)=>Highlight(index);
         }
         var centerLabel=new StackPanel();centerLabel.Children.Add(L10n.Label(new TextBlock{Text=externalDrag?"Arrange window":tools.All(t=>t.Id.StartsWith("convert:"))?"Convert":tools.Any(t=>t.Id=="float")?"File actions":"Tools",FontSize=externalDrag?17:20,FontWeight=FontWeights.SemiBold,TextAlignment=TextAlignment.Center}));centerLabel.Children.Add(L10n.Label(new TextBlock{Text=externalDrag?"Release to place · Esc cancels":"Esc to close",FontSize=externalDrag?9:11,TextAlignment=TextAlignment.Center,Foreground=Theme.Brush("Muted"),Margin=new(0,6,0,0)}));
-        if(WheelPresentation.Preferences.WheelFinish=="pera")foreach(var text in centerLabel.Children.OfType<TextBlock>().Skip(1))text.Foreground=new SolidColorBrush(Color.FromRgb(0x59,0x66,0x50));
+        if(WheelPresentation.Preferences.WheelFinish=="pera")foreach(var text in centerLabel.Children.OfType<TextBlock>().Skip(1))text.Foreground=new SolidColorBrush(Color.FromRgb(0x4C,0x6A,0x5C));
         var centerContent=externalDrag?null:WheelPresentation.CenterArt(120);
         var center=new Button{Style=(Style)Application.Current.FindResource("WheelLabelButton"),Focusable=false,Content=centerContent??centerLabel,Width=180,Height=180,Background=Brushes.Transparent,Foreground=WheelPresentation.Ink,ToolTip=centerContent is null?null:L10n.Text("Esc to close")};Canvas.SetLeft(center,180);Canvas.SetTop(center,180);canvas.Children.Add(center);center.Click+=(_,_)=>Close();
         if(IsLoaded&&!externalDrag&&buttons.Count>0)buttons[0].Focus();

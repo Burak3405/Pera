@@ -29,7 +29,7 @@ public sealed partial class ToolEditor
     }
     private void SetCrop(Rect rect)
     {
-        if(selection is null){selection=new Rectangle{Stroke=Brushes.Gold,StrokeThickness=Math.Max(2,drawing.Width/350),Fill=new SolidColorBrush(Color.FromArgb(35,224,189,82)),IsHitTestVisible=false};drawing.Children.Add(selection);}
+        if(selection is null){selection=new Rectangle{Stroke=new SolidColorBrush(Color.FromRgb(52,192,138)),StrokeThickness=Math.Max(2,drawing.Width/350),Fill=new SolidColorBrush(Color.FromArgb(35,52,192,138)),IsHitTestVisible=false};drawing.Children.Add(selection);}
         Canvas.SetLeft(selection,rect.X);Canvas.SetTop(selection,rect.Y);selection.Width=rect.Width;selection.Height=rect.Height;fields["X"].Text=Number(Math.Floor(rect.X));fields["Y"].Text=Number(Math.Floor(rect.Y));fields["Width"].Text=Number(Math.Floor(rect.Width));fields["Height"].Text=Number(Math.Floor(rect.Height));
     }
 }

@@ -9,12 +9,14 @@ namespace Pera.Windows;
 internal static class Theme
 {
     internal static bool Dark{get;private set;}
-    internal static Brush Primary=>new LinearGradientBrush(Color.FromRgb(227,184,89),Color.FromRgb(245,209,125),0);
+    // Zümrüt theme: the main action is a solid emerald with white text.
+    internal static Brush Primary=>new LinearGradientBrush(Color.FromRgb(13,127,87),Color.FromRgb(24,150,106),0);
+    internal static Brush OnPrimary=>Brushes.White;
     internal static Brush Brush(string name)=>(Brush)Application.Current.FindResource(name);
     internal static void Apply(string appearance)
     {
         Dark=appearance=="dark"||(appearance=="system"&&Registry.GetValue(@"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize","AppsUseLightTheme",1) is int value&&value==0);
-        foreach(var (key,light,dark) in new[]{("Paper","#F9F6ED","#111A14"),("Ink","#243B2B","#E7EBE6"),("Surface","#FFFEF7","#1C281F"),("Inset","#F1EDE0","#151F18"),("Muted","#596650","#A9B5A8"),("Line","#DCDDD1","#344237"),("Sage","#E0EBD2","#243928"),("Sand","#F6E7BE","#3C3421")})
+        foreach(var (key,light,dark) in new[]{("Paper","#F2F6F2","#0B1712"),("Ink","#0E3326","#E2EFE7"),("Surface","#FFFFFF","#12231B"),("Inset","#E5EEE6","#0F1E17"),("Muted","#4C6A5C","#8FAE9E"),("Line","#D2E1D6","#22392D"),("Sage","#D8EFE0","#193628"),("Sand","#CFEBD9","#153A29"),("Gold","#0F8A5F","#34C08A")})
             Application.Current.Resources[key]=new SolidColorBrush((Color)ColorConverter.ConvertFromString(Dark?dark:light));
         foreach(Window window in Application.Current.Windows)ApplyTitleBar(window);
     }
